@@ -1,0 +1,88 @@
+TP : Mettre en place un mini-MVC en PHP partie/2
+Échéance aujourd’hui à 15:00.
+Instructions
+Ouuups Jai faillit oublier.
+Je n’ai pas pu venir boire un verre avec vous ce soir…veillez acceptez cet exo à la place.
+Bon week-end.
+Un petit rappel de sécurité :
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Dans vos views Utiliser htmlspecialchars($user->name, ENT_QUOTES, 'UTF-8') 
+pour échapper tous les caractères spéciaux avant l’affichage et prévenir les vulnérabilités XSS
+
+XSS = Cross-Site Scripting.
+C’est une vulnérabilité de sécurité qui permet à un attaquant d’injecter du code malveillant (souvent du JavaScript) dans une page web      ||  fait !
+
+Même conséquence que le innerHtml en JS, pour ceux qui se rappellent encore de ce qu’est JavaScript (--)
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Étape 2 : Ajouter un deuxième modèle et contrôleur                                                                                            
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Créez model/Product.php avec une classe Product ayant title et price.                                                                       ||  fait!
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Créez controller/ProductController.php avec une méthode qui instancie un Product et appelle la vue.                                         || fait !
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Créez view/productView.php qui affiche un produit (titre + prix).                                                                           || fait !
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Modifiez index.php pour choisir quelle page charger selon $_GET['page'] :
+
+?page=user → affiche l’utilisateur.
+
+?page=product → affiche un produit.
+
+Résultat attendu :                                                                                                                          || fait !
+
+index.php?page=user    => Utilisateur : Nom d utilisateur.
+
+index.php?page=product    => Produit : Nom du produit  prix €.
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Étape 3 : Liste de produits
+Modifiez ProductController pour créer plusieurs produits (tableau de Product).                                                              || fait !
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Créez view/productListView.php qui affiche la liste avec une boucle foreach.
+
+Résultat attendu :
+Une page affichant :
+
+Nos Produits :                                                                                                                              || fait !
+- Produit 1 - prix € 
+- Produit 2 - prix € 
+- Produit 3 - prix €
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Étape 4 : Routing (index)
+Dans index.php, ajoutez un cas products dans le switch pour afficher la liste.                                                              || fait !
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Vérifiez le fonctionnement avec :
+   .                                                                                                                                        || fait !
+index.php?page=products   => liste des produits.
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Points à retenir :
+Modèle (M) = données (User, Product).
+
+Vue (V) = affichage HTML + un peu de PHP pour échapper et afficher.
+
+Contrôleur (C) = logique qui prépare les données et appelle la vue.
+
+Routing = choix du contrôleur/méthode en fonction de l’URL.
+
+Sécurité : toujours utiliser htmlspecialchars pour éviter les injections. 

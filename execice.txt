@@ -1,0 +1,35 @@
+TP : Mettre en place un mini-MVC en PHP
+Échéance hier à 15:00.
+Instructions
+Objectif :
+Découvrir les principes du pattern MVC en PHP.
+À la fin, vous saurez :
+
+Créer un modèle qui représente des données.
+
+Créer une vue qui affiche les données.
+
+Créer un contrôleur qui fait le lien entre modèle et vue.
+
+Utiliser un point d’entrée unique 
+
+Étape 1 : Un modèle, une vue, un contrôleur
+Créez une arborescence de projet :
+
+/mvc
+/model
+/view
+/controller
+index.php
+Dans model/User.php, créez une classe User avec une propriété name.
+
+Dans controller/UserController.php, créez un contrôleur UserController qui instancie un User et appelle une vue. avec
+
+        require __DIR__ . '/../view/userView.php';
+Dans view/userView.php, créez une page HTML qui affiche le nom de l’utilisateur
+
+<body>
+    <h1>Utilisateur : <?= $user->name ?></h1>
+</body>
+
+Dans index.php, instanciez UserController et appelez sa méthode pour afficher la vue.
