@@ -9,9 +9,9 @@
     <h1> Utilisateurs </h1>
     <ul><?php foreach ($users as $user): ?>
         <li>
-            <?= htmlspecialchars($user->name, ENT_QUOTES, 'UTF-8') ?> -
-             <?= htmlspecialchars($user->description, ENT_QUOTES, 'UTF-8') ?> -
-              <?= htmlspecialchars($user->age, ENT_QUOTES, 'UTF-8') ?> ans 
+            <?= "id :". htmlspecialchars($user->id, ENT_QUOTES, 'UTF-8') ?> -
+             <?= htmlspecialchars($user->prenom, ENT_QUOTES, 'UTF-8') ?> -
+             <?= htmlspecialchars($user->nom, ENT_QUOTES, 'UTF-8') ?> 
 
         </li>
         <?php endforeach; ?>

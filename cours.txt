@@ -1,0 +1,8 @@
+DAO = data access ibjects (disugne pattern) 
+
+on fait undossier par classe (ex: userdeo.php ) , avec un dossier dans le model avec tout les DAO
+
+chaque entité auras son dao
+on auras la preparation d'une requete sql (pour une question de securité )
+la connexion a la base de données (on met une methode get connexion)
+
