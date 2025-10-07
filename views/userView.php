@@ -6,9 +6,8 @@
     <title>Document</title>
 </head>
 <body>
-        <?php
-        foreach ($users as $user) : ?>
-    <h1>Utilisateur : <?= htmlspecialchars($user->nom, ENT_QUOTES, 'UTF-8') ?></h1>
-  <?php endforeach ?>
+      
+    <h1> <?= htmlspecialchars($user->description, ENT_QUOTES, 'UTF-8') ?></h1>
+
 </body>
 </html>

@@ -2,35 +2,24 @@
 
 class User{
 
-// public int $name;
-// public string $description;
-// public int $age;
+
 public int $id;
 public string $nom;
 public string $prenom;
+public int $age;
+public string $description;
 
 
-// public function __construct(string $name= "presentation", string $description = "details", int $age=10)
-// {
-    
-//     $this->name = $name;
-//     $this->description = $description;
-//     $this->age =$age;
-// }
-
-public function __construct($id, $nom, $prenom)
+public function __construct($id, $nom, $prenom, $age, $description)
 {
-       $this->id = $id;
+        $this->id = $id;
         $this->nom = $nom;
         $this->prenom = $prenom;
+        $this->age = $age;
+        $this->description = $description;
+
 }
 
-public function name($n, $des ,$age ){
-
-    $this->name = $n;
-$this->description = $des;
-$this->age = $age;
-}
 
 
 }

@@ -2,22 +2,18 @@
 
 class Product {
 
-public string $title;
-public int $price;
+public int $id;
+public string $nom;
+public int $prix;
+public string $details;
 
-  public function __construct(string $title = "Produit", int $price = 0) {
-        $this->title = $title;
-        $this->price = $price;
+  public function __construct($id, $nom, $prix, $details) {
+        
+        $this->id = $id;
+        $this->nom = $nom;
+        $this->prix = $prix;
+        $this->details= $details;
     }
-
-public function titlePrice($t,$p){
-
-    $this->title =$t;
-    $this->price = $p;
-
-
-} 
-
 
 
 }

@@ -6,15 +6,18 @@
     <title>Liste Utilisateurs</title>
 </head>
 <body>
-    <h1> Utilisateurs </h1>
+    <h1> Utilisateur : </h1>
     <ul><?php foreach ($users as $user): ?>
         <li>
-            <?= "id :". htmlspecialchars($user->id, ENT_QUOTES, 'UTF-8') ?> -
+          
              <?= htmlspecialchars($user->prenom, ENT_QUOTES, 'UTF-8') ?> -
-             <?= htmlspecialchars($user->nom, ENT_QUOTES, 'UTF-8') ?> 
+             <?= htmlspecialchars($user->nom, ENT_QUOTES, 'UTF-8') ?>-
+             <?= htmlspecialchars($user->age, ENT_QUOTES, 'UTF-8') ?>-
+             <a href="index.php?page=user&action=displayOneUser&id=<?= htmlspecialchars($user->id) ?>">Description</a>
 
         </li>
         <?php endforeach; ?>
     </ul>
 </body>
+<!-- user&id=<?=$user->id ?>-->
 </html>

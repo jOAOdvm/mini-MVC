@@ -5,36 +5,34 @@ require_once __DIR__ . '/../models/Product.php';
 
 class ProductController {
 
-public function titlePrice(){
+  public $produitsDao;
 
-    $product = new Product();
-    
-    $product->titlePrice("PRODUIT ", 999);
+  public function __construct($produitsDao){
+    $this->produitsDao = $produitsDao;
+  }
 
- require __DIR__ . '/../views/ProductView.php';
-} 
 
-public function ListeProduits(){
-
-    $p1 = new Product(" Produit 1", 20);
-    $p2 = new Product(" Produit 2", 30);
-    $p3 = new Product(" Produit 3", 40);
-      
-    $products= [$p1, $p2, $p3];
+public function displayAllProduits(){
+$produits = $this->produitsDao->getAllProduits();
 
 
   require_once __DIR__ . '/../views/productListView.php';
 }
 
+
+public function getProduit(){
+
+if(isset($_GET['id'])){
+   $id =$_GET['id'];
+
+$product =$this->produitsDao->getProduitsById($id);
+
+ require_once __DIR__ . '/../views/productView.php'; 
 }
 
-    // $products = [
-    //     new Product(" Produit 1 -", 10),
-    //      new Product(" Produit 2 -", 10),
-    //       new Product(" Produit 3 -", 10)
-    // ];
+}
 
-
+}
 
 ?>
 

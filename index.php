@@ -5,76 +5,62 @@ require_once __DIR__ . '/controllers/ProductController.php';
  
 require_once __DIR__ . '/dataBase.php';
 require_once __DIR__ . '/models/dao/UserDao.php';
+require_once __DIR__ . '/models/dao/ProduitsDao.php';
+
+
 
 $pdo = DataBase::getConnection();
+$page = htmlspecialchars($_GET['page']);
+// ----------------------------------------------------------------
+$produitsDao = new ProduitsDao($pdo);
+$produits = $produitsDao->getAllProduits();
+echo "<br>";
+echo "<br>";
+//------------------------------------------------------------------
 $userDao = new UserDao($pdo);
 $users = $userDao->getAllUsers();
 echo "<br>";
 echo "<br>";
-$page = htmlspecialchars($_GET['page']);
-// $page = $_GET['page']?? 'home';
+// -----------------------------------------------------------------
+
+$page = $_GET['page']?? 'home';
+$action = $_GET['action']?? null;
+
 if ($page === 'user'){
+
 $users = new UserController($userDao);
+if($action === 'displayAllUsers'){
 $users->displayAllUsers();
-
-
-
-// $controllers->name();
+}elseif($action === 'displayOneUser'){
+    $users->getUser();
 }
-// elseif($page === 'users'){
-//     $controllers = new UserController();
-//     $controllers->listeUsers();
-// }
-// ---------------------------------------------------------------
-// elseif($page === 'product'){
-// $product = new ProductController();
-// $product->titlePrice();
+ echo '<a href="?page=product&action=displayAllProducts">PRODUITS de Joao</a> <br><br>';
+}
 
-// $page = $_GET['page'] ?? 'product';
+// ----------------------------------------------------------------------
 
-// if($page === 'products'){
-// $product =new ProductController();
-// $product->ListeProduits();
+if($page === 'product'){
 
-// }else{
-//     echo '<a href="?page=products"> LISTE DE PRODUITS</a></p> <br>' ;
-// }
+$produits = new ProductController($produitsDao);
 
-// }
-// // -------------------------------------------------------------------
-// elseif($page === 'products'){
-// $product =new ProductController();
-// $product->ListeProduits();
-// echo '<a href="?page=product">PRODUITS</a> <br><br>
-// <a href="http://localhost/MINI-MVC/"> Accueil </a> <br>';
-// }
-// else{
-//     echo '<h1> Accueil </h1>
-    
-//     <p><a href="?page=user">UTILISATEUR</a> <br><br>
-    
-//     <a href="?page=users">LISTE UTILISATEURS</a> <br><br>
+if($action === 'displayAllProducts'){
+$produits->displayAllProduits();
+}elseif($action === 'displayOneProduct'){
+$produits->getProduit();
+}
 
-//     <a href="?page=product">PRODUITS</a> <br><br>
-    
-//     <a href="?page=products"> LISTE DE PRODUITS</a></p> <br>';
+echo '<a href="?page=user&action=displayAllUsers">UTILISATEUR</a> <br><br>';
+}
+
+
+// echo '<a href="?page=product&action=diplayAllProducts"> LISTE DE PRODUITS</a>';
+// if ($page === 'products'){
+// $produits = new ProductController($produitsDao);
+// $produits->getProduit();
+
 // }
 
 
-// //instance pdo 3 paramettres 
-// $pdo = new PDO("mysql:host=localhost;dbname=mini-mvc;","root","");//useranme , password
-
-// //statement pour creer une requette 
-// $query= "SELECT * FROM `user`";
-
-// $stmt = $pdo->prepare($query);// reprend une requette sql ($query) avec la methode prepare()
-
-// $stmt->execute();//on met la valeur utilisée (rentrée vrai valeur de id) par l'utilisateur 
-
-// $data= $stmt->fetchAll(PDO::FETCH_ASSOC); //on recupere ($query= "SELECT * FROM `user` ";)//definir comment recuperer la donnée
-// // fetchall pour tout recuperer 
-
-// var_dump($data);
 
 
 

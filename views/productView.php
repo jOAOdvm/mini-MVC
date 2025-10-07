@@ -6,9 +6,9 @@
     <title>produit prix</title>
 </head>
 <body>
-    <h1><?= htmlspecialchars($product->title, ENT_QUOTES, 'UTF-8') ?> -
-    <?= htmlspecialchars($product->price, ENT_QUOTES, 'UTF-8') ?> €</h1>
 
-    
-</body> 
+   
+  <h1>  <?= htmlspecialchars($product->details, ENT_QUOTES, 'UTF-8') ?></h1>
+ 
+</body>
 </html>

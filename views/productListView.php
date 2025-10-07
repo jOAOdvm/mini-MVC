@@ -6,11 +6,15 @@
     <title>Tableaux Articles</title>
 </head>
 <body>
-<h1>Nos Produits : </h1>
+<h1> Produits : </h1>
     <ul>
-<?php foreach ($products as $product): ?>
-    <li><?= htmlspecialchars($product->title, ENT_QUOTES, 'UTF-8') ?> - 
-    <?= htmlspecialchars($product->price, ENT_QUOTES, 'UTF-8') ?> €</li>
+ <?php foreach ($produits as $produit): ?> 
+  
+   <li> <?= htmlspecialchars($produit->nom, ENT_QUOTES, 'UTF-8') ?> -</li>
+    <li><?= htmlspecialchars($produit->prix, ENT_QUOTES, 'UTF-8') ?> €</li> 
+<a href="index.php?page=product&action=displayOneProduct&id=<?= htmlspecialchars($produit->id) ?>">Description</a>
+
+
 <?php endforeach; ?>
     </ul>
 </body>
