@@ -9,6 +9,7 @@ public function __construct(PDO $pdo){
 $this->pdo = $pdo;
 
 }
+// ------------------------------------------afficher liste users---------------------------------------------------------
 
 public function getAllusers(){
 
@@ -27,6 +28,7 @@ $users[]= $user;
 return $users;
 }
 
+// ---------------------------------------------afficher un seul user-----------------------------------------------------
 
 public function getUsersById($id){
 
@@ -40,7 +42,16 @@ $user = new User($datauser["ID"], $datauser["NOM"], $datauser["PRENOM"], $dataus
 return $user;
 }
 
+// ----------------------------------------------- supprimer un user-------------------------------------------------------
 
+public function deleteUserById($id){
+
+    $query="DELETE FROM `user` WHERE `id` = :id ";
+    $stmt = $this->pdo->prepare($query);
+
+    return $stmt->execute([":id"=> $id]);
+    
+}
 
 
 }

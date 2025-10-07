@@ -13,8 +13,8 @@
              <?= htmlspecialchars($user->prenom, ENT_QUOTES, 'UTF-8') ?> -
              <?= htmlspecialchars($user->nom, ENT_QUOTES, 'UTF-8') ?>-
              <?= htmlspecialchars($user->age, ENT_QUOTES, 'UTF-8') ?>-
-             <a href="index.php?page=user&action=displayOneUser&id=<?= htmlspecialchars($user->id) ?>">Description</a>
-
+             <a href="index.php?page=user&action=displayOneUser&id=<?= htmlspecialchars($user->id) ?>">Description</a><br>
+            <a href="index.php?page=user&action=delete&id=<?= htmlspecialchars($user->id) ?>">Supprimer</a>
         </li>
         <?php endforeach; ?>
     </ul>

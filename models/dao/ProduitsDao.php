@@ -9,6 +9,7 @@ public function __construct(PDO $pdo){
 $this->pdo = $pdo;
 
 }
+// --------------------------------------------afficher liste produits-------------------------------------------------------
 
 public function getAllproduits(){
 
@@ -27,6 +28,7 @@ foreach ($data as $produit){
 return $produits;
 }
 
+// --------------------------------------------------afficher un seul produit-------------------------------------------------
 
 public function getProduitsById($id){
 
@@ -34,14 +36,20 @@ $query = "SELECT * FROM `produits` WHERE  `id` =? ";
 $stmt= $this->pdo->prepare($query);
 $stmt->execute([$id]);
 $dataproduit= $stmt->fetch(PDO::FETCH_ASSOC);
-// echo 'coucou';
-
 
     $product = new Product($dataproduit["ID"], $dataproduit["NOM"], $dataproduit["PRIX"], $dataproduit["DETAILS"]);
 
 return $product;
-
 }
 
+// --------------------------------------------------------supprimer un uproduit----------------------------------------------
+
+public function deleteProduitById($id){
+
+    $query="DELETE from `produits` WHERE `id` = :id ";
+    $stmt = $this->pdo->prepare($query);
+
+    return $stmt->execute([":id"=>$id]);
+}
 }
 ?>

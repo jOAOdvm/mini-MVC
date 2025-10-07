@@ -7,9 +7,10 @@ class UserController{
  public $userDao;
 
     public function __construct($userDao){
+
         $this->userDao = $userDao;
     }
-
+// ------------------------------------------afficher liste users---------------------------------------------------------
     
 
  public function displayAllUsers() {
@@ -17,6 +18,8 @@ class UserController{
 
  require __DIR__ . '/../views/userListViews.php';
 }
+
+// ---------------------------------------------afficher un seul user-----------------------------------------------------
 
 public function getUser(){
 
@@ -31,9 +34,23 @@ require_once __DIR__ . '/../views/userView.php';
 
 }
 
+// ----------------------------------------------- supprimer un user-------------------------------------------------------
+
+public function supprimerUser(){
+
+if(isset($_GET['id'])){
+    $id=$_GET['id'];
+
+$supprimerUser = $this->userDao->deleteUserById($id);
+header('location:index.php?page=user'); exit;
+
+
 }
 
 
+}
 
+
+}
 
 ?>

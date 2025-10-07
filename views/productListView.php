@@ -11,8 +11,10 @@
  <?php foreach ($produits as $produit): ?> 
   
    <li> <?= htmlspecialchars($produit->nom, ENT_QUOTES, 'UTF-8') ?> -</li>
+
     <li><?= htmlspecialchars($produit->prix, ENT_QUOTES, 'UTF-8') ?> €</li> 
-<a href="index.php?page=product&action=displayOneProduct&id=<?= htmlspecialchars($produit->id) ?>">Description</a>
+<a href="index.php?page=product&action=displayOneProduct&id=<?= htmlspecialchars($produit->id) ?>">Description||</a>
+<a href="index.php?page=product&action=delete&id=<?= htmlspecialchars($produit->id) ?>">||Supprimer</a>
 
 
 <?php endforeach; ?>
