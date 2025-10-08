@@ -39,19 +39,31 @@ public function supprimerProduit(){
   if(isset($_GET['id'])){
     $id=$_GET['id'];
 
-    $supprimerProduit =$this->produitsDao->deleteProduitById($id);
+    $this->produitsDao->deleteProduitById($id);
     header('location:index.php?page=product'); exit;
 
   }
   
 }
 
+// ----------------------------------------------- ajouter produit-------------------------------------------------------
+
+public function ajouterProduitController(){
+
+if(isset($_POST["nom"], $_POST["prix"], $_POST["details"])){
+$nom = $_POST["nom"];
+$prix = $_POST["prix"];
+$details = $_POST["details"];
+
+$this->produitsDao->ajouterProduit($nom, $prix, $details);
+
+header('Location: index.php?page=product&action=displayAllProduits'); exit;
+
+
+}
+
+}
+
 }
 
 ?>
-
-
-
-
-
-

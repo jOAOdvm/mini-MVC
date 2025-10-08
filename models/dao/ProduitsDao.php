@@ -9,7 +9,7 @@ public function __construct(PDO $pdo){
 $this->pdo = $pdo;
 
 }
-// --------------------------------------------afficher liste produits-------------------------------------------------------
+// --------------------------------------------afficher(prendre) liste produits-------------------------------------------------------
 
 public function getAllproduits(){
 
@@ -28,11 +28,11 @@ foreach ($data as $produit){
 return $produits;
 }
 
-// --------------------------------------------------afficher un seul produit-------------------------------------------------
+// --------------------------------------------------afficher(recuperer) un seul produit-------------------------------------------------
 
 public function getProduitsById($id){
 
-$query = "SELECT * FROM `produits` WHERE  `id` =? ";
+$query = "SELECT * FROM `produits` WHERE  `id` = ? ";
 $stmt= $this->pdo->prepare($query);
 $stmt->execute([$id]);
 $dataproduit= $stmt->fetch(PDO::FETCH_ASSOC);
@@ -42,7 +42,7 @@ $dataproduit= $stmt->fetch(PDO::FETCH_ASSOC);
 return $product;
 }
 
-// --------------------------------------------------------supprimer un uproduit----------------------------------------------
+// --------------------------------------------------------supprimer un uproduit(id)----------------------------------------------
 
 public function deleteProduitById($id){
 
@@ -51,5 +51,21 @@ public function deleteProduitById($id){
 
     return $stmt->execute([":id"=>$id]);
 }
+
+// ----------------------------------------------- ajouter un produit-------------------------------------------------------
+
+public function ajouterProduit($nom, $prix, $details){
+
+    $query="INSERT INTO `produits`(nom, prix, details) VALUES(:nom, :prix, :details)";
+
+    $stmt = $this->pdo->prepare($query);
+
+    return $stmt->execute([":nom" => $nom, ":prix" => $prix, ":details" => $details]);
 }
+
+
+}
+
+
+
 ?>

@@ -53,6 +53,20 @@ public function deleteUserById($id){
     
 }
 
+// ----------------------------------------------- ajouter un utilisateur-------------------------------------------------------
+
+public function ajouterUser($nom, $prenom, $age, $description){
+
+   $query="INSERT INTO `user`(nom, prenom, age, description) VALUES (:nom, :prenom, :age, :description)";
+
+    $stmt = $this->pdo->prepare($query);
+
+    return $stmt->execute([":nom" => $nom, ":prenom" => $prenom, ":age"=>$age, ":description" => $description]);
+
+
+
+
+}
 
 }
 
